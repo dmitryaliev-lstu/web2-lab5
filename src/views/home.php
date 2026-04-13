@@ -15,14 +15,13 @@
         .forms { display: flex; gap: 20px; margin-bottom: 20px; }
         .form-box { flex: 1; padding: 15px; border: 1px solid #eee; background: #fafafa; border-radius: 8px; }
         
-        /* Исправленная ширина элементов формы */
         input, select, button { 
             width: 100%; 
             padding: 10px; 
             margin-bottom: 15px; 
             border: 1px solid #ccc; 
             border-radius: 4px; 
-            box-sizing: border-box; /* Это свойство выравнивает select и input пиксель в пиксель */
+            box-sizing: border-box;
             font-size: 14px;
         }
         button { cursor: pointer; font-weight: bold; }
@@ -94,7 +93,6 @@
         </div>
     </div>
 
-    <!-- ТАБЛИЦА 1: Заказы -->
     <h3>Журнал заказов (Связанная таблица)</h3>
     <table>
         <tr>
@@ -123,7 +121,6 @@
         <?php endif; ?>
     </table>
 
-    <!-- ТАБЛИЦА 2: Меню -->
     <h3>Справочник: Меню ресторана</h3>
     <table>
         <tr>
@@ -142,7 +139,6 @@
         <?php endforeach; ?>
     </table>
 
-    <!-- ТАБЛИЦА 3: Повара -->
     <h3>Справочник: Персонал (Повара)</h3>
     <table>
         <tr>
