@@ -3,25 +3,18 @@ require_once __DIR__ . '/../core/Database.php';
 
 class Order {
     
-    // Инициализация базы данных (все 3 таблицы)
-    /**
-     * Создание пустых связанных таблиц
-     */
     public function createTable(): void 
     {
         $pdo = Database::connection();
         
-        // Отключаем проверку внешних ключей, чтобы можно было пересоздать таблицы без ошибок
         $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
 
-        // 1. Таблица поваров
         $pdo->exec("CREATE TABLE IF NOT EXISTS chefs (
             id INT AUTO_INCREMENT PRIMARY KEY,
             name VARCHAR(100) NOT NULL,
             category VARCHAR(50) NOT NULL
         ) DEFAULT CHARSET=utf8mb4;");
 
-        // 2. Таблица меню
         $pdo->exec("CREATE TABLE IF NOT EXISTS menu (
             id INT AUTO_INCREMENT PRIMARY KEY,
             title VARCHAR(150) NOT NULL,
@@ -29,7 +22,6 @@ class Order {
             price INT UNSIGNED NOT NULL
         ) DEFAULT CHARSET=utf8mb4;");
 
-        // 3. Таблица заказов (со связями)
         $pdo->exec("CREATE TABLE IF NOT EXISTS orders (
             id INT AUTO_INCREMENT PRIMARY KEY,
             order_date VARCHAR(20) NOT NULL,
@@ -41,11 +33,9 @@ class Order {
             FOREIGN KEY (chef_id) REFERENCES chefs(id) ON DELETE RESTRICT
         ) DEFAULT CHARSET=utf8mb4;");
 
-        // Включаем проверку внешних ключей обратно
         $pdo->exec("SET FOREIGN_KEY_CHECKS = 1;");
     }
 
-    // Вывод истории заказов
     public function getAll(string $search = '', int $minQty = 0): array 
     {
         $pdo = Database::connection();
@@ -72,7 +62,6 @@ class Order {
         return $stmt->fetchAll();
     }
 
-    // Создание нового заказа с проверкой порций
     public function create(string $client, int $menuId, int $chefId, int $quantity): void 
     {
         $pdo = Database::connection();
